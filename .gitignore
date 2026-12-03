@@ -9,3 +9,4 @@ data/extracted/
 results/
 *.backup-*
 ~$*.xlsx
+.work/

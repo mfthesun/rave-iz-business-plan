@@ -1,0 +1,120 @@
+
+[2026-12-03T19:19:52Z] COMMAND: python3 -m pytest -q
+
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_terrain.py ____________________
+ImportError while importing test module '/mnt/agents/output/rave-iz-business-plan/tests/test_terrain.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_terrain.py:4: in <module>
+    from shapely.geometry import LineString
+.work/python/shapely/__init__.py:20: in <module>
+    from shapely.lib import GEOSException
+E   ImportError: libgeos_c-ac38a227.so.1.20.5: cannot open shared object file: No such file or directory
+=========================== short test summary info ============================
+ERROR tests/test_terrain.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 3.62s
+[2026-12-03T19:20:06Z] EXIT_CODE: 2
+
+[2026-12-03T19:20:06Z] COMMAND: python3 scripts/check_sources.py
+OK: 50 файлов, 47 уникальных, 3 группы дублей
+[2026-12-03T19:20:24Z] EXIT_CODE: 0
+
+[2026-12-03T19:20:24Z] COMMAND: python3 scripts/build_financial_model.py
+{
+  "annual_unique_visitors": 150000.0,
+  "hotel_arrivals": 39044.57142857143,
+  "day_visitors": 110955.42857142858,
+  "hotel_share": 0.26029714285714284,
+  "revenue_rub": 2405630000.0,
+  "weighted_check_rub": 16037.533333333333,
+  "revenue_by_stream": {
+    "hotel": 1062880000.0,
+    "ski": 360000000.0,
+    "spa": 168750000.0,
+    "food": 375000000.0,
+    "other": 150000000.0,
+    "flagship_events": 144000000.0,
+    "regular_events": 45000000.0,
+    "sponsorship": 60000000,
+    "venue_rent": 40000000
+  },
+  "capacity_shortfall_visits": 0.0
+}
+CAPEX: 33,500,000,000; OPEX: 2,400,139,400
+{
+  "scenario": "base",
+  "project_npv": -31002800790.335064,
+  "project_irr": null,
+  "equity_npv": -18080879923.244396,
+  "equity_irr": null,
+  "project_payback_years": null,
+  "project_discounted_payback_years": null,
+  "equity_payback_years": null,
+  "min_dscr": -2.8517525925925926,
+  "peak_funding_need": 29091158029.999996,
+  "revenue_rub": 2405630000.0,
+  "stabilized_opex_rub": 2400139400.0,
+  "stabilized_ebitda_rub": 5490600.0,
+  "stabilized_ebitda_margin": 0.0022823958796656177,
+  "annual_unique_visitors": 150000.0,
+  "hotel_arrivals": 39044.57142857143,
+  "weighted_check_rub": 16037.533333333333
+}
+[2026-12-03T19:20:27Z] EXIT_CODE: 0
+
+[2026-12-03T19:20:27Z] COMMAND: python3 scripts/check_numbers.py
+OK: 5/5 ключевых чисел совпадают с моделью
+[2026-12-03T19:20:27Z] EXIT_CODE: 0
+
+[2026-12-03T19:20:27Z] COMMAND: python3 /app/.agents/plugins/kimi-excel/skills/kimi-excel/scripts/xlsx_tools.py recalc outputs/financial_model.xlsx
+formulas library not available, trying libreoffice...
+{"status": "success", "method": "libreoffice", "recalculated": true, "delivery_file_recalculated": true, "warnings": []}
+[2026-12-03T19:20:30Z] EXIT_CODE: 0
+
+[2026-12-03T19:20:30Z] COMMAND: python3 /app/.agents/plugins/kimi-excel/skills/kimi-excel/scripts/xlsx_tools.py verify outputs/financial_model.xlsx
+{
+  "status": "unverified",
+  "file": "outputs/financial_model.xlsx",
+  "formula_count": 7310,
+  "formula_cache_missing_count": 92,
+  "error_count": 0,
+  "warning_count": 1,
+  "issues": [
+    {
+      "type": "formula_cache_missing",
+      "severity": "warning",
+      "count": 92,
+      "locations": [
+        "base_cashflows!U17",
+        "base_cashflows!U18",
+        "base_cashflows!U19",
+        "base_cashflows!U20",
+        "base_cashflows!U21",
+        "base_cashflows!U22",
+        "base_cashflows!U23",
+        "base_cashflows!U24",
+        "base_cashflows!U25",
+        "base_cashflows!U26",
+        "base_cashflows!U27",
+        "base_cashflows!U28",
+        "I_base!Q2",
+        "I_base!Q3",
+        "I_base!Q4",
+        "I_demand_down!Q2",
+        "I_demand_down!Q3",
+        "I_demand_down!Q4",
+        "I_capex_up!Q2",
+        "I_capex_up!Q3"
+      ],
+      "omitted_location_count": 72,
+      "detail": "Formula cells have no cached results, so their outcomes were not evaluated.",
+      "hint": "Recalculate with Excel/WPS/LibreOffice or independently verify every reported derived value from the raw inputs."
+    }
+  ]
+}
+[2026-12-03T19:20:35Z] EXIT_CODE: 0

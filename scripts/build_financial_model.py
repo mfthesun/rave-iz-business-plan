@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from models.financial_model import build_annual_model, evaluate
+from defense_model import add_analysis, link_full_resort
 
 OUT = ROOT / "outputs"
 
@@ -22,13 +23,14 @@ OUT = ROOT / "outputs"
 def load_inputs() -> dict:
     financing = pd.read_csv(ROOT / "data" / "assumptions" / "financing.csv").set_index("parameter")["value"]
     tax = pd.read_csv(ROOT / "data" / "assumptions" / "tax.csv").set_index("parameter")["value"]
+    assets = pd.read_csv(ROOT / "data/assumptions/capex.csv").set_index("block")["amount_rub"]
     general = pd.Series({
         "start_year": 2026,
         "end_year": 2052,
         "opening_year": 2029,
         "discount_rate": float(financing["discount_rate"]),
-        "maintenance_capex": 150_000_000,
-        "resort_capex": 22_500_000_000,
+        "maintenance_capex": assets["annual_maintenance_capex"],
+        "resort_capex": assets["resort_composite"],
     })
     capex = pd.read_csv(OUT / "capex_by_phase.csv").groupby("year", as_index=False)["amount_rub"].sum()
     opex = pd.read_csv(OUT / "opex_base.csv")
@@ -69,12 +71,14 @@ def excel_export(inputs: dict, base: pd.DataFrame, metrics: pd.DataFrame) -> Non
             sheet.cell(row, columns["ebitda"]).value = f"={ref('revenue')}-{ref('opex')}"
             sheet.cell(row, columns["fcff"]).value = f"={ref('ebitda')}-{ref('profit_tax')}-{ref('capex')}-{ref('maintenance_capex')}-{ref('delta_nwc')}"
             sheet.cell(row, columns["fcfe"]).value = f"={ref('fcff')}+{ref('debt_draw')}+{ref('public_grant')}-{ref('debt_service')}"
+        add_analysis(writer, inputs)
+        link_full_resort(writer.book)
         for sheet in writer.book.worksheets:
             sheet.freeze_panes = "A2"
             sheet.auto_filter.ref = sheet.dimensions
             for column in sheet.columns:
                 letter = get_column_letter(column[0].column)
-                sheet.column_dimensions[letter].width = min(max(len(str(cell.value or "")) for cell in column) + 2, 48)
+                sheet.column_dimensions[letter].width = min(max([14] + [len(str(cell.value or "")) for cell in column if cell.data_type != "f"]) + 2, 50)
     temporary = path.with_suffix(".tmp")
     with zipfile.ZipFile(path) as source, zipfile.ZipFile(temporary, "w", zipfile.ZIP_DEFLATED) as target:
         for name in sorted(source.namelist()):
@@ -82,7 +86,7 @@ def excel_export(inputs: dict, base: pd.DataFrame, metrics: pd.DataFrame) -> Non
             info.date_time = (1980, 1, 1, 0, 0, 0)
             data = source.read(name)
             if name == "docProps/core.xml":
-                data = re.sub(rb"<dcterms:modified[^>]*>[^<]*</dcterms:modified>", b'<dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-01T00:00:00Z</dcterms:modified>', data)
+                data = re.sub(rb'(<dcterms:modified[^>]*>)[^<]*(</dcterms:modified>)', rb'\g<1>2026-12-01T00:00:00Z\2', data)
             target.writestr(info, data)
     temporary.replace(path)
 
@@ -134,7 +138,12 @@ def main() -> None:
     clean = {key: (None if isinstance(value, float) and not np.isfinite(value) else value) for key, value in summary.items()}
     (OUT / "key_metrics.json").write_text(json.dumps(clean, ensure_ascii=False, indent=2), encoding="utf-8")
     excel_export(inputs, base, metrics)
-    assumption_files = sorted((ROOT / "data" / "assumptions").glob("*.csv"))
+    assumption_files = sorted(
+        path
+        for path in (ROOT / "data" / "assumptions").glob("*.csv")
+        if not path.name.startswith("option_")
+    )
+    # Option-scoring matrices have their own schema and reproducible export.
     log = pd.concat([pd.read_csv(path).assign(source_file=path.name) for path in assumption_files], ignore_index=True, sort=False)
     log.to_csv(ROOT / "docs" / "audit" / "assumption_log.csv", index=False)
     print(json.dumps(clean, ensure_ascii=False, indent=2))

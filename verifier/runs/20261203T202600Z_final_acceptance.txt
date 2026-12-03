@@ -1,0 +1,147 @@
+Final acceptance verification after CSV schema fix
+Thu Dec  3 20:22:40 UTC 2026
+
+COMMAND: env PYTHONPATH=.work/python python -m pytest -q
+..................................                                       [100%]
+34 passed in 14.44s
+EXIT: 0
+
+COMMAND: env PYTHONPATH=.work/python python scripts/check_sources.py
+OK: 50 файлов, 47 уникальных, 3 группы дублей
+EXIT: 0
+
+COMMAND: env PYTHONPATH=.work/python python scripts/build_financial_model.py
+{
+  "annual_unique_visitors": 150000.0,
+  "hotel_arrivals": 39044.57142857143,
+  "day_visitors": 110955.42857142858,
+  "hotel_share": 0.26029714285714284,
+  "revenue_rub": 2405630000.0,
+  "weighted_check_rub": 16037.533333333333,
+  "revenue_by_stream": {
+    "hotel": 1062880000.0,
+    "ski": 360000000.0,
+    "spa": 168750000.0,
+    "food": 375000000.0,
+    "other": 150000000.0,
+    "flagship_events": 144000000.0,
+    "regular_events": 45000000.0,
+    "sponsorship": 60000000,
+    "venue_rent": 40000000
+  },
+  "capacity_shortfall_visits": 0.0
+}
+CAPEX: 33,500,000,000; OPEX: 2,400,139,400
+{
+  "scenario": "base",
+  "project_npv": -31002800790.335064,
+  "project_irr": null,
+  "equity_npv": -18080879923.244396,
+  "equity_irr": null,
+  "project_payback_years": null,
+  "project_discounted_payback_years": null,
+  "equity_payback_years": null,
+  "min_dscr": -2.8517525925925926,
+  "peak_funding_need": 29091158029.999996,
+  "revenue_rub": 2405630000.0,
+  "stabilized_opex_rub": 2400139400.0,
+  "stabilized_ebitda_rub": 5490600.0,
+  "stabilized_ebitda_margin": 0.0022823958796656177,
+  "annual_unique_visitors": 150000.0,
+  "hotel_arrivals": 39044.57142857143,
+  "weighted_check_rub": 16037.533333333333
+}
+EXIT: 0
+
+COMMAND: env PYTHONPATH=.work/python python scripts/score_options.py
+Партнерский пилот: 3.90
+Без проекта: 3.40
+Собственный зал: 2.20
+Полный курорт: 1.70
+EXIT: 0
+
+COMMAND: env PYTHONPATH=.work/python python scripts/check_numbers.py
+OK: 5/5 ключевых чисел совпадают с моделью
+EXIT: 0
+
+COMMAND: libreoffice --headless --convert-to xlsx --outdir .work/recalc_final outputs/financial_model.xlsx
+convert /mnt/agents/output/rave-iz-business-plan/outputs/financial_model.xlsx -> /mnt/agents/output/rave-iz-business-plan/.work/recalc_final/financial_model.xlsx using filter : Calc Office Open XML
+EXIT: 0
+Recalculated workbook installed from LibreOffice output.
+
+COMMAND: git diff --check
+EXIT: 0
+
+AGGREGATE_EXIT: 0
+WORKBOOK formulas 7310 errors 0 intentional_blank_results 92
+WORKBOOK blank_result_sheets {'base_cashflows': 12, 'I_base': 3, 'I_demand_down': 3, 'I_capex_up': 3, 'I_launch_delay': 4, 'I_opex_up': 3, 'I_combined': 4, 'F_demand_down': 12, 'F_capex_up': 12, 'F_launch_delay': 12, 'F_opex_up': 12, 'F_combined': 12}
+WORKBOOK blank_result_explanation DSCR has no positive debt service; pre-opening CFADS is intentionally empty.
+MAP access.png (2400, 1350)
+MAP arrival.png (2400, 1350)
+MAP terrain_screening.png (2400, 1350)
+TERRAIN real Copernicus source and screening-only limitation confirmed
+CONTRAST night_on_snow 12.76 text_pairs
+CONTRAST ink_on_snow 13.28 text_pairs
+CONTRAST ink_on_mist 12.81 text_pairs
+CONTRAST signal_on_night 4.86 text_pairs
+CONTRAST signal_on_snow 2.63 forbidden_text_pairs
+CONTRAST sand_on_snow 1.72 forbidden_text_pairs
+OPTION_SCORES {'Партнерский пилот': '3.9000', 'Без проекта': '3.4000', 'Собственный зал': '2.2000', 'Полный курорт': '1.7000'}
+OPTION_SENSITIVITY leader retained 10 of 10
+MARKDOWN broken_local_links 0 files 41
+HYGIENE secret_marker_hits 0 tracked_pdfs ['outputs/defense/Rave-Iz.pdf'] raw_or_extracted_tracked 0
+STATIC_ACCEPTANCE_OK
+
+COMMAND: env PYTHONPATH=.work/python python .work/final_static_checks.py
+NOTE: first static-check invocation printed STATIC_ACCEPTANCE_OK, then outer /bin/sh pipeline-status syntax failed with Bad substitution; rerunning under bash.
+WORKBOOK formulas 7310 errors 0 intentional_blank_results 92
+WORKBOOK blank_result_sheets {'base_cashflows': 12, 'I_base': 3, 'I_demand_down': 3, 'I_capex_up': 3, 'I_launch_delay': 4, 'I_opex_up': 3, 'I_combined': 4, 'F_demand_down': 12, 'F_capex_up': 12, 'F_launch_delay': 12, 'F_opex_up': 12, 'F_combined': 12}
+WORKBOOK blank_result_explanation DSCR has no positive debt service; pre-opening CFADS is intentionally empty.
+MAP access.png (2400, 1350)
+MAP arrival.png (2400, 1350)
+MAP terrain_screening.png (2400, 1350)
+TERRAIN real Copernicus source and screening-only limitation confirmed
+CONTRAST night_on_snow 12.76 text_pairs
+CONTRAST ink_on_snow 13.28 text_pairs
+CONTRAST ink_on_mist 12.81 text_pairs
+CONTRAST signal_on_night 4.86 text_pairs
+CONTRAST signal_on_snow 2.63 forbidden_text_pairs
+CONTRAST sand_on_snow 1.72 forbidden_text_pairs
+OPTION_SCORES {'Партнерский пилот': '3.9000', 'Без проекта': '3.4000', 'Собственный зал': '2.2000', 'Полный курорт': '1.7000'}
+OPTION_SENSITIVITY leader retained 10 of 10
+MARKDOWN broken_local_links 0 files 41
+HYGIENE secret_marker_hits 0 tracked_pdfs ['outputs/defense/Rave-Iz.pdf'] raw_or_extracted_tracked 0
+STATIC_ACCEPTANCE_OK
+STATIC_CHECK_EXIT: 0
+
+VISUAL_MAP_INSPECTION: PASS
+- access.png: title, 10 km bar, geographic-north arrow, legend, source, CRS, date and no-basemap limitation are visible without overlap.
+- arrival.png: title, 2 km bar, geographic-north arrow, legend, source, CRS, date and no-basemap limitation are visible without overlap.
+- terrain_screening.png: real Copernicus DEM, overall title, two color scales, 2 km bars, UTM grid-north arrows, source, CRS, date and screening limitation are visible without overlap.
+- All three exports were also inspected as a 25%-scale contact sheet; principal titles, object labels, scale bars and legend structures remain distinguishable.
+- Tile download was unavailable for access maps; the final images intentionally disclose and use the schematic no-basemap fallback rather than presenting an unverified basemap.
+- Real terrain metrics were restored byte-for-byte from HEAD after a platform-level floating-point drift of less than 0.0001 in two means; no synthetic metrics remain in final outputs.
+
+VERIFIER_LIMITATIONS:
+- LibreOffice recalculation produced 7310 formula results with 0 formula errors. Exactly 92 empty cached results are intentional empty-string branches: DSCR without positive debt service and pre-opening CFADS. They were inspected by sheet and formula rather than counted as verified numeric zero values.
+- Passing these checks establishes pre-defense readiness of the repository, not investment readiness. Primary demand, land, utilities, agreements, surveys and detailed estimates remain evidence gates.
+WORKBOOK formulas 7310 errors 0 intentional_blank_results 92
+WORKBOOK blank_result_sheets {'base_cashflows': 12, 'I_base': 3, 'I_demand_down': 3, 'I_capex_up': 3, 'I_launch_delay': 4, 'I_opex_up': 3, 'I_combined': 4, 'F_demand_down': 12, 'F_capex_up': 12, 'F_launch_delay': 12, 'F_opex_up': 12, 'F_combined': 12}
+WORKBOOK blank_result_explanation DSCR has no positive debt service; pre-opening CFADS is intentionally empty.
+MAP access.png (2400, 1350)
+MAP arrival.png (2400, 1350)
+MAP terrain_screening.png (2400, 1350)
+TERRAIN real Copernicus source and screening-only limitation confirmed
+CONTRAST night_on_snow 12.76 text_pairs
+CONTRAST ink_on_snow 13.28 text_pairs
+CONTRAST ink_on_mist 12.81 text_pairs
+CONTRAST signal_on_night 4.86 text_pairs
+CONTRAST signal_on_snow 2.63 forbidden_text_pairs
+CONTRAST sand_on_snow 1.72 forbidden_text_pairs
+OPTION_SCORES {'Партнерский пилот': '3.9000', 'Без проекта': '3.4000', 'Собственный зал': '2.2000', 'Полный курорт': '1.7000'}
+OPTION_SENSITIVITY leader retained 10 of 10
+MARKDOWN broken_local_links 0 files 42
+HYGIENE secret_marker_hits 0 tracked_pdfs ['outputs/defense/Rave-Iz.pdf'] raw_or_extracted_tracked 0
+STATIC_ACCEPTANCE_OK
+
+COMMIT_GATE_FAILURE: git diff --cached --check rejected CRLF trailing whitespace in newly generated option CSV files. Fixed csv.DictWriter to use LF line endings and regenerated outputs before commit.

@@ -1,0 +1,7 @@
+scenario,project_npv,project_irr,equity_npv,equity_irr,project_payback_years,project_discounted_payback_years,equity_payback_years,min_dscr,peak_funding_need
+base,-218157235.63334894,,-218157235.63334894,,inf,inf,inf,,463433200.0
+demand_down,-236314293.4078881,,-236314293.4078881,,inf,inf,inf,,536569360.0
+capex_up,-246019799.40885916,,-246019799.40885916,,inf,inf,inf,,498163200.0
+launch_delay,-210228822.61427313,,-210228822.61427313,,inf,inf,inf,,453237200.0
+opex_up,-249882897.05022892,,-249882897.05022892,,inf,inf,inf,,587422600.0
+combined,-280784701.2713274,,-280784701.2713274,,inf,inf,inf,,670458160.0

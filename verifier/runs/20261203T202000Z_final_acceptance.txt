@@ -1,0 +1,81 @@
+Final acceptance verification
+Thu Dec  3 20:19:53 UTC 2026
+
+COMMAND: env PYTHONPATH=.work/python python -m pytest -q
+..................................                                       [100%]
+34 passed in 17.63s
+EXIT: 0
+
+COMMAND: env PYTHONPATH=.work/python python scripts/check_sources.py
+OK: 50 файлов, 47 уникальных, 3 группы дублей
+EXIT: 0
+
+COMMAND: env PYTHONPATH=.work/python python scripts/build_financial_model.py
+{
+  "annual_unique_visitors": 150000.0,
+  "hotel_arrivals": 39044.57142857143,
+  "day_visitors": 110955.42857142858,
+  "hotel_share": 0.26029714285714284,
+  "revenue_rub": 2405630000.0,
+  "weighted_check_rub": 16037.533333333333,
+  "revenue_by_stream": {
+    "hotel": 1062880000.0,
+    "ski": 360000000.0,
+    "spa": 168750000.0,
+    "food": 375000000.0,
+    "other": 150000000.0,
+    "flagship_events": 144000000.0,
+    "regular_events": 45000000.0,
+    "sponsorship": 60000000,
+    "venue_rent": 40000000
+  },
+  "capacity_shortfall_visits": 0.0
+}
+CAPEX: 33,500,000,000; OPEX: 2,400,139,400
+Traceback (most recent call last):
+  File "/mnt/agents/output/rave-iz-business-plan/scripts/build_financial_model.py", line 148, in <module>
+    main()
+  File "/mnt/agents/output/rave-iz-business-plan/scripts/build_financial_model.py", line 142, in main
+    log = pd.concat([pd.read_csv(path).assign(source_file=path.name) for path in assumption_files], ignore_index=True, sort=False)
+                     ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 626, in _read
+    return parser.read(nrows)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1923, in read
+    ) = self._engine.read(  # type: ignore[attr-defined]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 234, in read
+    chunks = self._reader.read_low_memory(nrows)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/parsers.pyx", line 838, in pandas._libs.parsers.TextReader.read_low_memory
+  File "pandas/_libs/parsers.pyx", line 905, in pandas._libs.parsers.TextReader._read_rows
+  File "pandas/_libs/parsers.pyx", line 874, in pandas._libs.parsers.TextReader._tokenize_rows
+  File "pandas/_libs/parsers.pyx", line 891, in pandas._libs.parsers.TextReader._check_tokenize_status
+  File "pandas/_libs/parsers.pyx", line 2061, in pandas._libs.parsers.raise_parser_error
+pandas.errors.ParserError: Error tokenizing data. C error: Expected 10 fields in line 8, saw 11
+
+EXIT: 1
+
+COMMAND: env PYTHONPATH=.work/python python scripts/score_options.py
+Партнерский пилот: 3.90
+Без проекта: 3.40
+Собственный зал: 2.20
+Полный курорт: 1.70
+EXIT: 0
+
+COMMAND: env PYTHONPATH=.work/python python scripts/check_numbers.py
+OK: 5/5 ключевых чисел совпадают с моделью
+EXIT: 0
+
+COMMAND: libreoffice --headless --convert-to xlsx --outdir .work/recalc_final outputs/financial_model.xlsx
+convert /mnt/agents/output/rave-iz-business-plan/outputs/financial_model.xlsx -> /mnt/agents/output/rave-iz-business-plan/.work/recalc_final/financial_model.xlsx using filter : Calc Office Open XML
+EXIT: 0
+Recalculated workbook installed from LibreOffice output.
+
+COMMAND: git diff --check
+EXIT: 0
+
+AGGREGATE_EXIT: 1

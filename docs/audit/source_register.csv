@@ -10,3 +10,9 @@ mer-2024,"Минэкономразвития: кредиты горнолыжн�
 gov-3014,"Распоряжение Правительства РФ №3014-р",Сроки и бюджетные рамки агломерации,https://legalacts.ru/doc/rasporjazhenie-pravitelstva-rf-ot-27102025-n-3014-r-ob-utverzhdenii/,2026-12-01,confirmed
 soil-2023,"Почвоведение №4 2023",Координаты плато массива (не застройки),https://sciencejournals.ru/view-article/?j=pochved&y=2023&v=0&n=4&a=Pochved2260125Zhangurov,2026-12-01,confirmed
 cost-legal,"Налоги/взносы и нормативы массовых событий",Ставки и требования 2026,docs/research/cost_legal_sources.md,2026-12-01,confirmed
+workshop,Расчет первого выпуска и зала,Плановые физические объемы и тестовые цены,data/assumptions/first_stage.csv,2026-12-01,assumption
+geonames-towns,ГеоНеймс,Координаты центров Салехарда и Харпа,https://download.geonames.org/export/dump/cities1000.zip,2026-12-01,confirmed
+ourairports-sly,OurAirports,Координаты аэропорта SLY,https://github.com/davidmegginson/ourairports-data/blob/main/airports.csv,2026-12-01,confirmed
+esri-relief,Esri World Shaded Relief,Подложка без подписей,https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer,2026-12-01,confirmed
+osm-roads,OpenStreetMap contributors,Улично-дорожная сеть и атрибуция подложки,https://www.openstreetmap.org/copyright,2026-12-04,confirmed
+osrm-routes,OSRM / OpenStreetMap,Геометрия автомобильных маршрутов; статус и сезонность дорог не подтверждены,https://router.project-osrm.org/,2026-12-04,recalculated

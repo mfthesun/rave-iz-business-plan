@@ -1,0 +1,53 @@
+Local acceptance after archive transfer and road-map revisions
+UTC 2026-12-03T21:38:11Z
+
+COMMAND: .venv/bin/python -m pytest -q
+INITIAL_FULL_SUITE: 39 passed in 0.50s
+FINAL_SUITE: 41 passed after adding two delivery-hygiene regression tests.
+EXIT: 0
+
+COMMAND: .venv/bin/python scripts/check_sources.py
+OK: 50 файлов, 47 уникальных, 3 группы дублей
+EXIT: 0
+
+COMMAND: .venv/bin/python scripts/build_financial_model.py
+CAPEX: 33,500,000,000; OPEX: 2,400,139,400
+Base project NPV: -31,002,800,790.33506 RUB
+Base equity NPV: -18,080,879,923.244392 RUB
+Stabilized EBITDA: 5,490,600 RUB
+EXIT: 0
+
+COMMAND: .venv/bin/python scripts/score_options.py
+Партнерский пилот: 3.90
+Без проекта: 3.40
+Собственный зал: 2.20
+Полный курорт: 1.70
+EXIT: 0
+
+COMMAND: .venv/bin/python scripts/check_numbers.py
+OK: 5/5 ключевых чисел совпадают с моделью
+EXIT: 0
+
+COMMAND: git diff --cached --check
+EXIT: 0
+
+STATIC_ACCEPTANCE_OK
+WORKBOOK formulas 7310 errors 0 intentional_blank_results 92
+MARKDOWN broken_local_links 0
+HYGIENE secret_marker_hits 0 tracked_pdfs ['outputs/defense/Rave-Iz.pdf'] raw_or_extracted_tracked 0
+
+MAP access.png (2400, 1350): 20 km bar, on-map legend, geographic north, Esri relief, OSM roads and OSRM routes.
+MAP arrival.png (2400, 1350): 5 km bar, on-map legend, geographic north, Esri relief, OSM roads and OSRM route.
+MAP terrain_screening.png (2400, 1350): 2 km bars, UTM grid-north arrows and color scales.
+VISUAL_MAP_INSPECTION: PASS at full size and 25 percent. No separate legend panel or explanatory side text. The 1.63 km gap between the final OSRM road point and the plateau reference is disclosed and not connected by an invented road.
+ROUTE_DATA: airport_salekhard 12.36 km; salekhard_harp 56.09 km; harp_plateau 33.94 km; road status, surface and seasonality unverified.
+ROUTE_TESTS: 5 passed for geometry, source metadata, distances and the plateau gap.
+
+PDF_INSPECTION: 12 pages, 16:9, all pages reviewed as a contact sheet. The PDF embeds the previous map layouts; the revised PNG files are the deliverables for replacement in future slides. Figma contents were not rechecked.
+
+WORKBOOK_PROVENANCE: the locally rebuilt workbook contains 7310 formulas. The previously recalculated LibreOffice workbook from the supplied archive was restored to preserve cached results; only its non-formula sources sheet was refreshed with OSM/OSRM attribution. LibreOffice was not available locally and was not rerun. Cached results retain 0 formula errors and 92 intentional blank results documented in the earlier acceptance run.
+
+INDEPENDENT_REVIEW: no Critical findings. Two Important findings were registered as regression tests: missing current acceptance evidence and an undocumented scaling_financial_model.xlsx. The current run is linked from verifier/v1/result.md; the undocumented workbook is retained locally under .work and excluded from Git.
+MINOR_DEFERRED: legacy unused right-panel helpers in scripts/map_components.py and the 15-slide Kimi Design prompt versus the existing 12-page PDF. They do not alter the delivered maps or calculations.
+
+VERIFIER_LIMITATIONS: passing checks establishes pre-defense repository readiness, not investment readiness. Primary demand, land, utilities, agreements, surveys, road status and detailed estimates remain evidence gates.

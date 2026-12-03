@@ -1,0 +1,4 @@
+
+[2026-12-03T19:12:11Z] COMMAND: python3 -m pytest -q
+/usr/local/bin/python3: No module named pytest
+[2026-12-03T19:12:27Z] EXIT_CODE: 2 (pytest unavailable; shell logger aborted)

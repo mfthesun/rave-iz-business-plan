@@ -1,0 +1,4 @@
+[2026-12-03T19:22:32Z] COMMAND: PYTHONPATH=.work/python python3 -m pytest -q
+RESULT: 28 passed in 1.42s
+EXIT_CODE: 0
+NOTE: использована системная Shapely 2.1.1 из-за поврежденной локальной сборки

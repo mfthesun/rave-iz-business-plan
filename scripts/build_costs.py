@@ -17,15 +17,17 @@ def main() -> None:
     payroll = (staff["fte"] * staff["monthly_salary_rub"] * staff["months"]).sum()
     opex_inputs = pd.read_csv(ROOT / "data" / "assumptions" / "opex.csv")
     insurance_rate = float(opex_inputs.loc[opex_inputs["assumption_id"] == "OPX-006", "value"].iloc[0])
-    revenue = 2_405_630_000
+    revenue = pd.read_csv(OUT / "revenue_by_stream.csv")["amount_rub"].sum()
+    rates = opex_inputs.set_index("cost_block")["value"]
+    demand = pd.read_csv(ROOT / "data/assumptions/demand.csv").set_index("parameter")["value"]
     opex = pd.DataFrame([
         ("payroll", payroll),
         ("insurance", payroll * insurance_rate),
-        ("asset_operations", revenue * 0.18),
-        ("management", revenue * 0.10),
-        ("marketing", revenue * 0.10),
-        ("flagship_event_direct", 4 * 25_000_000),
-        ("regular_event_direct", 12 * 5_000_000),
+        ("asset_operations", revenue * rates["asset_operations"]),
+        ("management", revenue * rates["management"]),
+        ("marketing", revenue * rates["marketing"]),
+        ("flagship_event_direct", float(demand["flagship_events"]) * rates["flagship_event_direct"]),
+        ("regular_event_direct", float(demand["regular_events"]) * rates["regular_event_direct"]),
     ], columns=["cost_block", "amount_rub"])
     OUT.mkdir(exist_ok=True)
     schedule.to_csv(OUT / "capex_by_phase.csv", index=False)

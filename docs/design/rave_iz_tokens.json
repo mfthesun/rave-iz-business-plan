@@ -1,0 +1,32 @@
+{
+  "name": "Rave-Iz polar night",
+  "format": {"ratio": "16:9", "width": 1920, "height": 1080},
+  "color": {
+    "night": "#003021",
+    "snow": "#F3F0E7",
+    "signal": "#FF6138",
+    "ink": "#262626",
+    "mist": "#ECECEC",
+    "sand": "#D2B58C"
+  },
+  "typography": {
+    "family": "Manrope",
+    "fallback": ["Inter", "Onest", "sans-serif"],
+    "display_px": [76, 96],
+    "h1_px": [48, 56],
+    "h2_px": [30, 34],
+    "body_px": [26, 30],
+    "small_px": [21, 23],
+    "source_min_px": 18,
+    "metric_px": [72, 104]
+  },
+  "grid": {"columns": 12, "column_width_px": 113, "margin_x_px": 106, "margin_top_px": 72, "margin_bottom_px": 64, "gutter_px": 32},
+  "spacing_px": [8, 16, 24, 32, 48, 64, 96],
+  "map_export": {"width": 2400, "height": 1350, "crs_metric": "EPSG:32641"},
+  "accessibility": {
+    "text_pairs": {"night_on_snow": 12.76, "ink_on_snow": 13.28, "ink_on_mist": 12.81, "signal_on_night": 4.86},
+    "forbidden_text_pairs": {"signal_on_snow": 2.63, "sand_on_snow": 1.72},
+    "contrast_method": "WCAG relative luminance"
+  },
+  "motion_ms": [150, 250]
+}

@@ -1,5 +1,9 @@
 # «Рейв-Из» — бизнес-план и проверяемая модель
 
+**Материалы к защите 4 декабря**
+
+[Презентация в Figma Slides](https://www.figma.com/slides/4mngBIhkJZzxMmLeURBx3Z) · [PDF для автономного показа](outputs/defense/Rave-Iz.pdf) · [Редактируемая финансовая модель](outputs/financial_model.xlsx) · [Проверка готовности к предзащите](docs/audit/predefense_readiness.md) · [Дизайн-система](docs/design/rave_iz_design_system.md)
+
 Учебный проект по дисциплине «Бизнес-планирование инфраструктурных проектов». Самостоятельная концепция всесезонного арктического курорта с событиями, горными лыжами, проживанием, СПА и MICE. **«Рейв-Из» — от слова «рейв», не вариант названия «Рай-Из».** Реальный «Рай-Из» используется как площадочный и правовой контекст.
 
 ## Главный результат текущей проверки
@@ -13,8 +17,11 @@
 - `docs/research/` — первичные источники по площадке, спросу, тарифам и нормативам.
 - `data/assumptions/` — редактируемые входы с ID, единицами и статусами.
 - `models/`, `scripts/`, `tests/` — воспроизводимые расчеты и проверки.
-- `outputs/` — XLSX, CSV/JSON и рельефная карта, создаются скриптами.
+- `outputs/` — XLSX, CSV/JSON, презентация и три карты, создаются скриптами.
 - `docs/implementation/` — дорожная карта, задачи и решения.
+- `docs/product/` — PRD и критерии приемки партнерского пилота.
+- `docs/design/` — дизайн-система, токены, картографический стандарт и промпт для Kimi Design.
+- `verifier/` — версионированные критерии готовности и журналы проверок.
 
 Исходные PDF/изображения не публикуются: URL и SHA-256 находятся в `data/source/manifest.csv`. `data/raw/` и `data/extracted/` игнорируются Git.
 
@@ -27,6 +34,9 @@ python -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python scripts/check_sources.py
 .venv/bin/python scripts/build_financial_model.py
+.venv/bin/python scripts/score_options.py
+.venv/bin/python scripts/build_access_map.py
+.venv/bin/python scripts/build_access_map.py --arrival
 .venv/bin/python scripts/run_terrain_analysis.py --synthetic
 .venv/bin/python -m pytest -q
 .venv/bin/python scripts/check_numbers.py
