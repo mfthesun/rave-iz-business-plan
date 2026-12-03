@@ -47,7 +47,7 @@ PDF_INSPECTION: 12 pages, 16:9, all pages reviewed as a contact sheet. The PDF e
 
 WORKBOOK_PROVENANCE: the locally rebuilt workbook contains 7310 formulas. The previously recalculated LibreOffice workbook from the supplied archive was restored to preserve cached results; only its non-formula sources sheet was refreshed with OSM/OSRM attribution. LibreOffice was not available locally and was not rerun. Cached results retain 0 formula errors and 92 intentional blank results documented in the earlier acceptance run.
 
-INDEPENDENT_REVIEW: no Critical findings. Two Important findings were registered as regression tests: missing current acceptance evidence and an undocumented scaling_financial_model.xlsx. The current run is linked from verifier/v1/result.md; the undocumented workbook is retained locally under .work and excluded from Git.
+INDEPENDENT_REVIEW: no Critical findings. Two Important findings were registered as regression tests: missing current acceptance evidence and an undocumented scaling_financial_model.xlsx. The current run is linked from verifier/v1/result.md. The workbook was initially excluded from the local commit; after it arrived from the remote branch during merge, it was retained as unverified legacy and quarantined by docs/audit/legacy_scaling_model.md and a regression test.
 MINOR_DEFERRED: legacy unused right-panel helpers in scripts/map_components.py and the 15-slide Kimi Design prompt versus the existing 12-page PDF. They do not alter the delivered maps or calculations.
 
 VERIFIER_LIMITATIONS: passing checks establishes pre-defense repository readiness, not investment readiness. Primary demand, land, utilities, agreements, surveys, road status and detailed estimates remain evidence gates.

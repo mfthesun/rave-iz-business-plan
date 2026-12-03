@@ -15,5 +15,13 @@ def test_current_acceptance_run_is_linked():
     assert "5 km" in run
 
 
-def test_unaudited_scaling_workbook_is_not_a_deliverable():
-    assert not (ROOT / "scaling_financial_model.xlsx").exists()
+def test_legacy_scaling_workbook_is_quarantined():
+    workbook = ROOT / "scaling_financial_model.xlsx"
+    if not workbook.exists():
+        return
+    notice = (ROOT / "docs/audit/legacy_scaling_model.md").read_text(encoding="utf-8")
+    appendices = (ROOT / "docs/business_plan/14_appendices.md").read_text(encoding="utf-8")
+    assert "unverified" in notice
+    assert "не используется" in notice
+    assert "outputs/financial_model.xlsx" in notice
+    assert "../audit/legacy_scaling_model.md" in appendices
