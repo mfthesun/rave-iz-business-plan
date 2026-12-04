@@ -1,0 +1,54 @@
+Pilot context map verification
+UTC 2026-12-04T07:00:09Z
+BRANCH: kimi/pilot-context-map
+BASE: 763427d
+
+COMMAND: .venv/bin/python -m pytest -q
+46 passed in 5.83s
+EXIT: 0
+
+COMMAND: .venv/bin/python scripts/check_sources.py
+OK: 50 файлов, 47 уникальных, 3 группы дублей
+EXIT: 0
+
+COMMAND: .venv/bin/python scripts/check_numbers.py
+OK: 5/5 ключевых чисел совпадают с моделью
+EXIT: 0
+
+COMMAND: .venv/bin/python scripts/build_pilot_context_map.py --offline
+Saved outputs/maps/pilot_context_map.png (2400×1350)
+EXIT: 0
+
+OFFLINE_DETERMINISM: two builds in tests with socket.create_connection and socket.socket.connect blocked produced identical PNG and JSON bytes. No network access occurred.
+PNG_SHA256: c00c1969fbb451fdc8a11127eb06251b8d10f187dfa1366b1bd0c311f86101d6
+JSON_SHA256: e3a2d3ab90d6a2eebef6234c38a6ae9ed2908810d6375144b0dffca0588c9754
+PNG: 2400×1350, nonblank, more than 100 colors, pixel standard deviation above 5.
+METADATA: EPSG:4326 inputs, EPSG:32641 calculations, regional/local bounds, sources, date and limitations verified. All nine required points are inside their declared map bounds and have coordinate sources.
+TILE_HELPER: zoom-one Web Mercator origin verified; existing map-component tests passed.
+
+STATIC_ACCEPTANCE_OK
+MARKDOWN broken_local_links 0 files 44
+HYGIENE secret_marker_hits 0 raw_or_extracted_tracked 0
+GIT_DIFF_CHECK: OK
+
+VISUAL_INSPECTION: PASS at 2400×1350 and 600×338 (25 percent). Regional labels for Salekhard, Salekhard Airport, Labytnangi, Harp and Rai-Iz are distinguishable. Local labels for GDK, Seven Lbt, Priuralye and the railway station are inside the inset and do not overlap. Both scale bars (20 km and 200 m), true-north arrows, route styles and legend are visible. No separate side panel or invented walking route.
+
+COORDINATES:
+- Salekhard and Harp: GeoNames, confirmed.
+- Salekhard Airport: OurAirports, confirmed.
+- Labytnangi: OSM relation 14022058, confirmed town centroid.
+- Labytnangi station: OSM way 1321516164, confirmed building centroid.
+- GDK 30 let Pobedy: OSM node 1607230576 plus Komandirovka GPS, confirmed within approximately 4 m.
+- Seven Lbt: OSM way 105223144 plus official sevenlbt.ru address, confirmed.
+- Priuralye: OSM way 105555338 address match, recalculated; not an official hotel geocode.
+- Rai-Iz plateau reference: existing scientific publication source, confirmed as context only.
+
+UNVERIFIED TRANSPORT AND LIMITATIONS:
+- Salekhard—Labytnangi: seasonal Ob crossing exists, but current operating mode, schedule, time and price are unverified. Dashed schematic connection only; no permanent road is claimed.
+- Labytnangi—Harp: railway connection is confirmed by cited timetable sources, but exact OSM geometry was unavailable from Overpass. Dashed schematic connection only; schedule, time and price are not shown.
+- Harp—Rai-Iz: future-resort context only, not a pilot route. Road status, seasonality and current tourist availability are unverified.
+- Airport—Salekhard: saved OSRM road geometry is shown as a solid line; transfer operator, time and price remain unverified.
+- GDK—Seven Lbt: no verified pedestrian route is drawn; the approximate reference distance is not presented as a router result.
+- Venue, partners, bookings, hotel quotas, event capacity and all pilot economics remain unconfirmed and unchanged.
+
+DATA_PROVENANCE: OSM basemaps are stored locally with ODbL attribution, bounds, zoom levels and SHA-256 in data/geo/pilot_context/basemaps.json. The separate preparation script performs network requests only when intentionally refreshing reviewed inputs. Existing access maps, terrain results, financial model, scenario CSV and previous verifier records were not overwritten. No merge into main or commit was performed.

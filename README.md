@@ -17,7 +17,7 @@
 - `docs/research/` — первичные источники по площадке, спросу, тарифам и нормативам.
 - `data/assumptions/` — редактируемые входы с ID, единицами и статусами.
 - `models/`, `scripts/`, `tests/` — воспроизводимые расчеты и проверки.
-- `outputs/` — XLSX, CSV/JSON, презентация и три карты, создаются скриптами.
+- `outputs/` — XLSX, CSV/JSON, презентация и карты, создаются скриптами.
 - `docs/implementation/` — дорожная карта, задачи и решения.
 - `docs/product/` — PRD и критерии приемки партнерского пилота.
 - `docs/design/` — дизайн-система, токены, картографический стандарт и промпт для Kimi Design.
@@ -37,6 +37,7 @@ python -m venv .venv
 .venv/bin/python scripts/score_options.py
 .venv/bin/python scripts/build_access_map.py
 .venv/bin/python scripts/build_access_map.py --arrival
+.venv/bin/python scripts/build_pilot_context_map.py --offline
 .venv/bin/python scripts/run_terrain_analysis.py --synthetic
 .venv/bin/python -m pytest -q
 .venv/bin/python scripts/check_numbers.py

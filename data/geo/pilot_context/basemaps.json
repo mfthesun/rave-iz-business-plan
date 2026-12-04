@@ -1,0 +1,31 @@
+{
+  "source": "© OpenStreetMap contributors",
+  "source_url": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL 1.0",
+  "tile_url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "accessed_at": "2026-12-04",
+  "maps": {
+    "regional": {
+      "file": "regional_basemap.png",
+      "bounds": {
+        "west": 590175.6648999114,
+        "east": 678714.646391547,
+        "south": 7378154.936739922,
+        "north": 7438798.074747891
+      },
+      "zoom": 11,
+      "sha256": "8cf7284b02ddc3ac1d1b789d2f8e39bc72c7a956ef11a3ca870d62c22c6119f1"
+    },
+    "local": {
+      "file": "local_basemap.png",
+      "bounds": {
+        "west": 649151.8639708115,
+        "east": 650581.5547719576,
+        "south": 7396559.107943728,
+        "north": 7397835.617587607
+      },
+      "zoom": 15,
+      "sha256": "a98f2c23f4108c93e1384f95796d6bfa1fff2ce043e34e458a9536ed94db8348"
+    }
+  }
+}

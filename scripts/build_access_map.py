@@ -7,16 +7,11 @@ from __future__ import annotations
 
 import json
 import sys
-from concurrent.futures import ThreadPoolExecutor
-from io import BytesIO
 from pathlib import Path
-from urllib.error import URLError
-from urllib.request import Request, urlopen
 
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
-from PIL import Image
 from pyproj import Transformer
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,6 +31,7 @@ from scripts.map_components import (
     draw_north_arrow,
     draw_scale_bar,
     geographic_north_vector,
+    sample_tiles as shared_sample_tiles,
 )
 
 # ---------------------------------------------------------------------------
@@ -80,60 +76,7 @@ lon, lat = inverse.transform(xx, yy)
 # Tile sampling (with graceful offline fallback)
 # ---------------------------------------------------------------------------
 def sample_tiles(service: str, level: int, osm: bool = False) -> np.ndarray | None:
-    world = 256 * 2**level
-    tile_px = ((lon + 180) / 360 * world).astype(int)
-    tile_py = (
-        (1 - np.arcsinh(np.tan(np.radians(lat))) / np.pi) * world / 2
-    ).astype(int)
-    tiles = [
-        (i, j)
-        for i in range(tile_px.min() // 256, tile_px.max() // 256 + 1)
-        for j in range(tile_py.min() // 256, tile_py.max() // 256 + 1)
-    ]
-
-    def tile_url(i: int, j: int) -> str:
-        if osm:
-            return f"https://tile.openstreetmap.org/{level}/{i}/{j}.png"
-        return (
-            f"https://services.arcgisonline.com/arcgis/rest/services/"
-            f"{service}/MapServer/tile/{level}/{j}/{i}?blankTile=false"
-        )
-
-    def fetch(url: str, timeout: int):
-        request = Request(url, headers={"User-Agent": "rave-iz-business-plan/1.0 (educational cartography)"})
-        return urlopen(request, timeout=timeout)
-
-    try:
-        with fetch(tile_url(*tiles[0]), timeout=5) as resp:
-            if resp.status != 200:
-                return None
-    except URLError:
-        return None
-
-    def tile(pair):
-        i, j = pair
-        try:
-            with fetch(tile_url(i, j), timeout=8) as resp:
-                return pair, np.asarray(Image.open(BytesIO(resp.read())).convert("RGB"))
-        except URLError:
-            return pair, None
-
-    bg = np.empty((*xx.shape, 3), dtype=np.uint8)
-    bg.fill(220)
-    with ThreadPoolExecutor(4) as pool:
-        results = list(pool.map(tile, tiles))
-
-    ok = 0
-    for (i, j), img in results:
-        if img is None:
-            continue
-        mask = (tile_px // 256 == i) & (tile_py // 256 == j)
-        bg[mask] = img[tile_py[mask] % 256, tile_px[mask] % 256]
-        ok += 1
-
-    if ok == 0:
-        return None
-    return bg
+    return shared_sample_tiles(service, level, lon=lon, lat=lat, shape=xx.shape, osm=osm)
 
 
 # Muted relief supplies terrain context; OSM supplies the real road network.

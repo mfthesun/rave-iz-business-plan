@@ -1,0 +1,10 @@
+object_id,name,kind,scope,lon,lat,status,source_id,source_url,accessed_at,note
+salekhard,Салехард,city,regional,66.60955,66.53373,confirmed,geonames-towns,https://download.geonames.org/export/dump/cities1000.zip,2026-12-04,Центр населенного пункта GeoNames
+salekhard_airport,Аэропорт Салехард,airport,regional,66.611,66.5908,confirmed,ourairports-sly,https://github.com/davidmegginson/ourairports-data/blob/main/airports.csv,2026-12-04,Координаты аэропорта SLY
+labytnangi,Лабытнанги,town,regional,66.3810869,66.6615094,confirmed,osm-labytnangi,https://www.openstreetmap.org/relation/14022058,2026-12-04,Условный центроид place=town; кандидат для проработки пилота
+labytnangi_station,Ж/д вокзал Лабытнанги,station,local,66.4032613,66.6528028,confirmed,osm-labytnangi-station,https://www.openstreetmap.org/way/1321516164,2026-12-04,Центроид здания вокзала; Советская 5
+harp,Харп,town,regional,65.80806,66.80139,confirmed,geonames-towns,https://download.geonames.org/export/dump/cities1000.zip,2026-12-04,Центр населенного пункта GeoNames
+plateau,Условная точка Рай-Из,future_resort,regional,65.492833,66.954139,confirmed,soil-2023,https://sciencejournals.ru/view-article/?j=pochved&y=2023&v=0&n=4&a=Pochved2260125Zhangurov,2026-12-04,Контекст будущего курорта; не маршрут пилота
+gdk_30_victory,ГДК «30 лет Победы»,pilot_venue,local,66.3782559,66.6608368,confirmed,osm-gdk-30-victory,https://www.openstreetmap.org/node/1607230576,2026-12-04,Потенциальная площадка; не выбрана и не забронирована
+seven_lbt,Гостиница «Семь лиственниц»,lodging_main,local,66.3817719,66.6578793,confirmed,osm-seven-lbt,https://www.openstreetmap.org/way/105223144,2026-12-04,Потенциальное основное размещение; адрес подтвержден sevenlbt.ru
+priuralye,Гостиница «Приуралье»,lodging_additional,local,66.4015042,66.6528789,recalculated,osm-priuralye-building,https://www.openstreetmap.org/way/105555338,2026-12-04,Потенциальное дополнительное размещение; привязка к адресу Советская 10

@@ -6,14 +6,19 @@ Colors are drawn from docs/design/rave_iz_tokens.json.
 from __future__ import annotations
 
 import json
+from concurrent.futures import ThreadPoolExecutor
+from io import BytesIO
 from pathlib import Path
 from typing import Sequence
+from urllib.error import URLError
+from urllib.request import Request, urlopen
 
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import FancyBboxPatch, Rectangle
 from matplotlib.lines import Line2D
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -49,6 +54,66 @@ _PX2PT = 72.0 / _DPI
 def px(pt: float) -> float:
     """Convert desired pixel height to matplotlib points at export dpi."""
     return pt * _PX2PT
+
+
+def web_mercator_pixels(lon, lat, level: int):
+    """Return global pixel coordinates for longitude/latitude arrays."""
+    world = 256 * 2**level
+    tile_x = ((np.asarray(lon) + 180) / 360 * world).astype(int)
+    tile_y = ((1 - np.arcsinh(np.tan(np.radians(lat))) / np.pi) * world / 2).astype(int)
+    return tile_x, tile_y
+
+
+def sample_tiles(service: str, level: int, *, lon, lat, shape: tuple[int, int], osm: bool = False) -> np.ndarray | None:
+    """Sample an OSM or Esri tile service onto a requested metric grid."""
+    tile_px, tile_py = web_mercator_pixels(lon, lat, level)
+    tiles = [
+        (i, j)
+        for i in range(tile_px.min() // 256, tile_px.max() // 256 + 1)
+        for j in range(tile_py.min() // 256, tile_py.max() // 256 + 1)
+    ]
+
+    def tile_url(i: int, j: int) -> str:
+        if osm:
+            return f"https://tile.openstreetmap.org/{level}/{i}/{j}.png"
+        return (
+            f"https://services.arcgisonline.com/arcgis/rest/services/"
+            f"{service}/MapServer/tile/{level}/{j}/{i}?blankTile=false"
+        )
+
+    def fetch(url: str, timeout: int):
+        request = Request(url, headers={"User-Agent": "rave-iz-business-plan/1.0 (educational cartography)"})
+        return urlopen(request, timeout=timeout)
+
+    try:
+        with fetch(tile_url(*tiles[0]), timeout=5) as resp:
+            if resp.status != 200:
+                return None
+    except URLError:
+        return None
+
+    def tile(pair):
+        i, j = pair
+        try:
+            with fetch(tile_url(i, j), timeout=8) as resp:
+                return pair, np.asarray(Image.open(BytesIO(resp.read())).convert("RGB"))
+        except URLError:
+            return pair, None
+
+    bg = np.empty((*shape, 3), dtype=np.uint8)
+    bg.fill(220)
+    with ThreadPoolExecutor(4) as pool:
+        results = list(pool.map(tile, tiles))
+
+    ok = 0
+    for (i, j), img in results:
+        if img is None:
+            continue
+        mask = (tile_px // 256 == i) & (tile_py // 256 == j)
+        bg[mask] = img[tile_py[mask] % 256, tile_px[mask] % 256]
+        ok += 1
+
+    return bg if ok else None
 
 
 # Common sizes

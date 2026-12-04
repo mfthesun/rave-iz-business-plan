@@ -16,3 +16,12 @@ ourairports-sly,OurAirports,Координаты аэропорта SLY,https://
 esri-relief,Esri World Shaded Relief,Подложка без подписей,https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer,2026-12-01,confirmed
 osm-roads,OpenStreetMap contributors,Улично-дорожная сеть и атрибуция подложки,https://www.openstreetmap.org/copyright,2026-12-04,confirmed
 osrm-routes,OSRM / OpenStreetMap,Геометрия автомобильных маршрутов; статус и сезонность дорог не подтверждены,https://router.project-osrm.org/,2026-12-04,recalculated
+osm-labytnangi,OpenStreetMap relation 14022058,Условный центроид Лабытнанги,https://www.openstreetmap.org/relation/14022058,2026-12-04,confirmed
+osm-labytnangi-station,OpenStreetMap way 1321516164,Центроид здания ж/д вокзала Лабытнанги,https://www.openstreetmap.org/way/1321516164,2026-12-04,confirmed
+osm-gdk-30-victory,OpenStreetMap node 1607230576,Координаты ГДК «30 лет Победы»,https://www.openstreetmap.org/node/1607230576,2026-12-04,confirmed
+komandirovka-gdk,Komandirovka: ГДК «30 лет Победы»,Независимые GPS и справочное расстояние до гостиницы; не квота пилота,https://www.komandirovka.ru/conference-halls/labytnangy/gorodskoy-dom-kulturyi-30-let-pobedyi-cnf-hall/,2026-12-04,confirmed
+osm-seven-lbt,OpenStreetMap way 105223144,Координаты гостиницы «Семь лиственниц»,https://www.openstreetmap.org/way/105223144,2026-12-04,confirmed
+sevenlbt-official,Официальный сайт «Семь лиственниц»,Существование и адрес гостиницы; не квота пилота,https://sevenlbt.ru/,2026-12-04,confirmed
+osm-priuralye-building,OpenStreetMap way 105555338,Привязка «Приуралье» к адресу Советская 10; не официальный геокодинг отеля,https://www.openstreetmap.org/way/105555338,2026-12-04,recalculated
+yamal-ob-crossing,Ямал-Медиа: переправа Салехард—Лабытнанги,Сезонность связи через Обь; режим и стоимость трансфера не подтверждены,https://yamal-media.ru/narrative/paromnaja-pereprava-salehard-labytnangi,2026-12-04,confirmed
+yandex-lab-harp-rail,Яндекс Путешествия: Лабытнанги—Харп,Существование ж/д связи; точная геометрия и расписание для пилота не подтверждены,https://travel.yandex.ru/trains/labytnangi--kharp/,2026-12-04,confirmed

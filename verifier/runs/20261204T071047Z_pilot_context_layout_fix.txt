@@ -1,0 +1,23 @@
+Pilot context map layout regression verification
+UTC 2026-12-04T07:10:47Z
+BRANCH: kimi/pilot-context-map
+
+REPORTED_DEFECTS: north markers extend beyond map frames; map labels overlap.
+ROOT_CAUSE_MEASUREMENT: local north letter exceeded the frame by 11 px; regional north letter retained only 0.3 px top margin. The Ob crossing annotation overlapped the Labytnangi label by 1987.8 square pixels. No other text overlaps were found by bounding-box diagnostics.
+RED: test_map_text_stays_inside_frames_with_margin failed on both north letters; test_map_texts_do_not_overlap failed on Ob crossing versus Labytnangi.
+FIX: north vertical inset changed from 7.5% to 12%; Ob crossing annotation moved 120 points right. No map data, coordinates, routes, basemaps or source documents changed.
+GREEN: both layout regression tests pass. All text boxes remain inside map frames with at least 2 px margin; no pairwise text overlaps remain.
+
+COMMAND: .venv/bin/python -m pytest -q
+48 passed in 7.41s
+EXIT: 0
+STATIC_ACCEPTANCE_OK
+MARKDOWN broken_local_links 0 files 44
+HYGIENE secret_marker_hits 0 raw_or_extracted_tracked 0
+GIT_DIFF_CHECK: OK
+
+VISUAL_INSPECTION: PASS at 2400×1350 and 600×338 (25 percent), including native-resolution crops of both north markers, the Ob crossing and the Labytnangi inset. North letters and arrows are inside frames. City, venue, hotel, station, scale and connection labels are separated and readable.
+PNG_SHA256: fdc556c0ba16ff9b95b8fc609806943ad39bba67589b2ac22542c39ad5be080a
+JSON_SHA256: e3a2d3ab90d6a2eebef6234c38a6ae9ed2908810d6375144b0dffca0588c9754
+
+Existing maps, terrain outputs, financial model, scenario CSV and previous verifier run files were not overwritten. No commit, push or merge into main was performed.
