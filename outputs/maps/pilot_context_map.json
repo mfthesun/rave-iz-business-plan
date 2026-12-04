@@ -1,0 +1,233 @@
+{
+  "basemaps": {
+    "accessed_at": "2026-12-04",
+    "license": "ODbL 1.0",
+    "maps": {
+      "local": {
+        "bounds": {
+          "east": 650581.5547719576,
+          "north": 7397835.617587607,
+          "south": 7396559.107943728,
+          "west": 649151.8639708115
+        },
+        "file": "local_basemap.png",
+        "sha256": "a98f2c23f4108c93e1384f95796d6bfa1fff2ce043e34e458a9536ed94db8348",
+        "zoom": 15
+      },
+      "regional": {
+        "bounds": {
+          "east": 678714.646391547,
+          "north": 7438798.074747891,
+          "south": 7378154.936739922,
+          "west": 590175.6648999114
+        },
+        "file": "regional_basemap.png",
+        "sha256": "8cf7284b02ddc3ac1d1b789d2f8e39bc72c7a956ef11a3ca870d62c22c6119f1",
+        "zoom": 11
+      }
+    },
+    "source": "© OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/copyright",
+    "tile_url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+  },
+  "bounds": {
+    "local": {
+      "east": 650581.5547719576,
+      "north": 7397835.617587607,
+      "south": 7396559.107943728,
+      "west": 649151.8639708115
+    },
+    "regional": {
+      "east": 678714.646391547,
+      "north": 7438798.074747891,
+      "south": 7378154.936739922,
+      "west": 590175.6648999114
+    }
+  },
+  "connections": [
+    {
+      "accessed_at": "2026-12-04",
+      "connection_id": "airport_salekhard",
+      "geometry_status": "osrm_geometry",
+      "line_style": "confirmed",
+      "name": "Аэропорт Салехард — Салехард",
+      "source": "OSRM / OpenStreetMap",
+      "source_url": "https://router.project-osrm.org/",
+      "status": "recalculated"
+    },
+    {
+      "accessed_at": "2026-12-04",
+      "connection_id": "salekhard_labytnangi",
+      "geometry_status": "schematic_connection_not_navigation",
+      "line_style": "potential",
+      "name": "Связь через Обь; режим и стоимость требуют подтверждения",
+      "source": "OpenStreetMap and cited transport sources",
+      "source_url": "https://yamal-media.ru/narrative/paromnaja-pereprava-salehard-labytnangi",
+      "status": "unverified"
+    },
+    {
+      "accessed_at": "2026-12-04",
+      "connection_id": "labytnangi_harp",
+      "geometry_status": "schematic_connection_exact_osm_geometry_unavailable",
+      "line_style": "potential",
+      "name": "Ж/д связь Лабытнанги — Харп; расписание требует подтверждения",
+      "source": "OpenStreetMap and cited transport sources",
+      "source_url": "https://travel.yandex.ru/trains/labytnangi--kharp/",
+      "status": "unverified_geometry"
+    },
+    {
+      "accessed_at": "2026-12-04",
+      "connection_id": "harp_plateau_context",
+      "geometry_status": "osrm_geometry_context_only",
+      "line_style": "context",
+      "name": "Контекст будущего курорта, не маршрут пилота",
+      "source": "OSRM / OpenStreetMap",
+      "source_url": "https://router.project-osrm.org/",
+      "status": "unverified"
+    }
+  ],
+  "date": "2026-12-04",
+  "input_crs": "EPSG:4326",
+  "limitations": [
+    "Не является кадастром или навигационной схемой. Локация, партнеры, маршрут, сезонность, время и стоимость трансфера не подтверждены. Рай-Из показан как контекст будущего курорта",
+    "Приуралье: recalculated address match, not an official hotel geocode",
+    "Labytnangi—Harp railway connection is confirmed, but its exact OSM geometry was unavailable; only a schematic dashed connection is shown",
+    "Salekhard—Labytnangi is a seasonal crossing, not a permanent road; time, price and current operation are unverified",
+    "No walking route or agreed venue/hotel capacity is shown"
+  ],
+  "metric_crs": "EPSG:32641",
+  "north": "true geographic north calculated from EPSG:4326",
+  "offline": true,
+  "points": [
+    {
+      "accessed_at": "2026-12-04",
+      "kind": "city",
+      "lat": "66.53373",
+      "lon": "66.60955",
+      "name": "Салехард",
+      "note": "Центр населенного пункта GeoNames",
+      "object_id": "salekhard",
+      "scope": "regional",
+      "source_id": "geonames-towns",
+      "source_url": "https://download.geonames.org/export/dump/cities1000.zip",
+      "status": "confirmed"
+    },
+    {
+      "accessed_at": "2026-12-04",
+      "kind": "airport",
+      "lat": "66.5908",
+      "lon": "66.611",
+      "name": "Аэропорт Салехард",
+      "note": "Координаты аэропорта SLY",
+      "object_id": "salekhard_airport",
+      "scope": "regional",
+      "source_id": "ourairports-sly",
+      "source_url": "https://github.com/davidmegginson/ourairports-data/blob/main/airports.csv",
+      "status": "confirmed"
+    },
+    {
+      "accessed_at": "2026-12-04",
+      "kind": "town",
+      "lat": "66.6615094",
+      "lon": "66.3810869",
+      "name": "Лабытнанги",
+      "note": "Условный центроид place=town; кандидат для проработки пилота",
+      "object_id": "labytnangi",
+      "scope": "regional",
+      "source_id": "osm-labytnangi",
+      "source_url": "https://www.openstreetmap.org/relation/14022058",
+      "status": "confirmed"
+    },
+    {
+      "accessed_at": "2026-12-04",
+      "kind": "station",
+      "lat": "66.6528028",
+      "lon": "66.4032613",
+      "name": "Ж/д вокзал Лабытнанги",
+      "note": "Центроид здания вокзала; Советская 5",
+      "object_id": "labytnangi_station",
+      "scope": "local",
+      "source_id": "osm-labytnangi-station",
+      "source_url": "https://www.openstreetmap.org/way/1321516164",
+      "status": "confirmed"
+    },
+    {
+      "accessed_at": "2026-12-04",
+      "kind": "town",
+      "lat": "66.80139",
+      "lon": "65.80806",
+      "name": "Харп",
+      "note": "Центр населенного пункта GeoNames",
+      "object_id": "harp",
+      "scope": "regional",
+      "source_id": "geonames-towns",
+      "source_url": "https://download.geonames.org/export/dump/cities1000.zip",
+      "status": "confirmed"
+    },
+    {
+      "accessed_at": "2026-12-04",
+      "kind": "future_resort",
+      "lat": "66.954139",
+      "lon": "65.492833",
+      "name": "Условная точка Рай-Из",
+      "note": "Контекст будущего курорта; не маршрут пилота",
+      "object_id": "plateau",
+      "scope": "regional",
+      "source_id": "soil-2023",
+      "source_url": "https://sciencejournals.ru/view-article/?j=pochved&y=2023&v=0&n=4&a=Pochved2260125Zhangurov",
+      "status": "confirmed"
+    },
+    {
+      "accessed_at": "2026-12-04",
+      "kind": "pilot_venue",
+      "lat": "66.6608368",
+      "lon": "66.3782559",
+      "name": "ГДК «30 лет Победы»",
+      "note": "Потенциальная площадка; не выбрана и не забронирована",
+      "object_id": "gdk_30_victory",
+      "scope": "local",
+      "source_id": "osm-gdk-30-victory",
+      "source_url": "https://www.openstreetmap.org/node/1607230576",
+      "status": "confirmed"
+    },
+    {
+      "accessed_at": "2026-12-04",
+      "kind": "lodging_main",
+      "lat": "66.6578793",
+      "lon": "66.3817719",
+      "name": "Гостиница «Семь лиственниц»",
+      "note": "Потенциальное основное размещение; адрес подтвержден sevenlbt.ru",
+      "object_id": "seven_lbt",
+      "scope": "local",
+      "source_id": "osm-seven-lbt",
+      "source_url": "https://www.openstreetmap.org/way/105223144",
+      "status": "confirmed"
+    },
+    {
+      "accessed_at": "2026-12-04",
+      "kind": "lodging_additional",
+      "lat": "66.6528789",
+      "lon": "66.4015042",
+      "name": "Гостиница «Приуралье»",
+      "note": "Потенциальное дополнительное размещение; привязка к адресу Советская 10",
+      "object_id": "priuralye",
+      "scope": "local",
+      "source_id": "osm-priuralye-building",
+      "source_url": "https://www.openstreetmap.org/way/105555338",
+      "status": "recalculated"
+    }
+  ],
+  "scale_bars": {
+    "local": "200 m",
+    "regional": "20 km"
+  },
+  "sources": [
+    "GeoNames",
+    "OurAirports",
+    "© OpenStreetMap contributors",
+    "OSRM",
+    "official pilot-object sites and cited reference pages in docs/research/pilot_context_sources.md"
+  ],
+  "subtitle": "Лабытнанги — кандидат для проработки пилота. Харп и Рай-Из показаны как контекст будущего курорта, а не как подтвержденный маршрут пилотного события",
+  "title": "Пилотное событие: потенциальная локация и транспортный контекст"
+}

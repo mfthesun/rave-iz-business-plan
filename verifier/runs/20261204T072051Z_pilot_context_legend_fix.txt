@@ -1,0 +1,24 @@
+Pilot context map legend regression verification
+UTC 2026-12-04T07:20:51Z
+BRANCH: kimi/pilot-context-map
+
+REPORTED_DEFECT: legend partially covered the Salekhard Airport route.
+ROOT_CAUSE_MEASUREMENT: the lower-left legend intersected the airport route by 18008.3 square pixels and the 20 km scale label by 2184 square pixels. Previous text-only checks did not include the legend frame and route geometry.
+RED: test_legend_does_not_cover_map_content failed on route and scale intersections.
+ARCHITECTURE: internal one- and two-column placements could not simultaneously avoid the airport route, Labytnangi—Harp line, Rai-Iz context line, labels and north marker. The final layout uses a three-column figure-level legend in a dedicated horizontal strip below the regional map. Route geometry and all source data remain unchanged.
+ADDITIONAL_REGRESSION: shrinking the regional axes exposed the Salekhard label 23 px below the frame. The existing frame test failed; the label was moved above the city point and the test passed.
+GREEN: legend remains within the figure and has zero intersections with every line and text on both maps. All text remains inside map frames with at least 2 px margin; no text-to-text overlaps remain.
+
+COMMAND: .venv/bin/python -m pytest -q
+49 passed in 8.06s
+EXIT: 0
+STATIC_ACCEPTANCE_OK
+MARKDOWN broken_local_links 0 files 44
+HYGIENE secret_marker_hits 0 raw_or_extracted_tracked 0
+GIT_DIFF_CHECK: OK
+
+VISUAL_INSPECTION: PASS at 2400×1350 and 600×338 (25 percent), including a native-resolution crop of the airport route and legend strip. The complete airport route is visible; legend, Salekhard label, north markers and scale bars do not cover map content.
+PNG_SHA256: bd9cc7d459a87f77d3e2785e4776c5d76a12b5843c2300582b72a939820ab91e
+JSON_SHA256: e3a2d3ab90d6a2eebef6234c38a6ae9ed2908810d6375144b0dffca0588c9754
+
+The map standard now documents the three-column strip below the regional map. Existing maps, terrain outputs, financial model, scenario CSV and previous verifier run files were not overwritten. No commit, push or merge into main was performed.
