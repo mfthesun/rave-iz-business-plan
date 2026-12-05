@@ -1,0 +1,10 @@
+assumption_id,parameter,value,unit,price_year,source_id,status,note,date
+AZRF-001,profit_tax_fed_rate,0.0,share,2026,cost-legal,confirmed,"Федеральная часть налога на прибыль 0% на 10 лет с первой прибыли (ст. 284.4 НК РФ, ФЗ-193)",2026-12-05
+AZRF-002,profit_tax_reg_rate_y1_5,0.15,share,2026,cost-legal,confirmed,"Региональная часть налога на прибыль в ЯНАО 15% первые 5 лет",2026-12-05
+AZRF-003,profit_tax_reg_rate_y6_plus,0.17,share,2026,cost-legal,confirmed,"Общая региональная ставка налога на прибыль с 6-го года (8% фед. + 17% рег. = 25% с 11-го года)",2026-12-05
+AZRF-004,property_tax_rate_osno,0.022,share,2026,cost-legal,confirmed,"Базовая ставка налога на имущество организаций 2,2%",2026-12-05
+AZRF-005,property_tax_rate_azrf_y1_3,0.011,share,2026,cost-legal,confirmed,"Льготная ставка налога на имущество в ЯНАО для резидентов АЗРФ 1,1% первые 3 года",2026-12-05
+AZRF-006,insurance_subsidy_share,0.75,share,2026,cost-legal,confirmed,"Компенсация 75% уплаченных страховых взносов на новые рабочие места через КРДВ (ст. 14 ФЗ-193)",2026-12-05
+AZRF-007,insurance_subsidy_years,10,years,2026,cost-legal,confirmed,"Срок предоставления субсидии на страховые взносы резидента АЗРФ",2026-12-05
+AZRF-008,usn_income_minus_expense_rate,0.15,share,2026,cost-legal,confirmed,"Ставка УСН «доходы минус расходы» 15% для оператора пилотных событий",2026-12-05
+AZRF-009,usn_income_rate,0.06,share,2026,cost-legal,confirmed,"Ставка УСН «доходы» 6% как альтернативный режим пилота",2026-12-05

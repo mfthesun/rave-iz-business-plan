@@ -1,0 +1,16 @@
+assumption_id,parameter,value,unit,price_year,source_id,status,note,date
+MKT-001,agglomeration_population,90000,persons,2026,concept-rave,assumption,"Население агломерации Салехард–Лабытнанги–Харп",2026-12-05
+MKT-002,yanao_annual_tourists,302800,persons_per_year,2025,demand_sources,confirmed,"Фактический турпоток ЯНАО за 2025 г. (Интерфакс/yamal.travel)",2026-12-05
+MKT-003,target_unique_visitors,150000,persons_per_year,2026,drive-econom,unverified,"Целевой турпоток стабилизированного года полного курорта",2026-12-05
+MKT-004,share_ski_extreme,0.40,share,2026,concept-rave,assumption,"Доля сегмента активных горнолыжников и экстремалов (22–40 лет)",2026-12-05
+MKT-005,share_music_festival,0.25,share,2026,concept-rave,assumption,"Доля сегмента фестивальных туристов из мегаполисов РФ",2026-12-05
+MKT-006,share_local_yanao,0.25,share,2026,concept-rave,assumption,"Доля жителей ЯНАО (выходного дня и регулярные события)",2026-12-05
+MKT-007,share_mice_corporate,0.10,share,2026,concept-rave,assumption,"Доля корпоративного MICE и деловых ретритов",2026-12-05
+MKT-008,gate1_presale_share,0.85,share,2026,workshop,assumption,"Порог предпродаж пилота за 30 дней до события для перехода к серии",2026-12-05
+MKT-009,gate1_package_share,0.25,share,2026,workshop,assumption,"Минимальная доля пакетных продаж с ночевкой в пилоте",2026-12-05
+MKT-010,gate2_repeat_share,0.20,share,2026,workshop,assumption,"Минимальная доля повторных визитов в серии из 4 сезонных пилотов",2026-12-05
+MKT-011,series_events_per_year,4,events_per_year,2026,workshop,assumption,"Серия из 4 сезонных пилотов в Лабытнанги до запуска курорта",2026-12-05
+MKT-012,rai_iz_slopes_km,20,km,2024,mer-2024,confirmed,"ТЭП базового проекта Рай-Из по данным МЭР РФ (11,5 км в 1-й очереди)",2026-12-05
+MKT-013,rai_iz_lifts_count,7,units,2024,mer-2024,confirmed,"Количество подъемников базового проекта Рай-Из по данным МЭР РФ",2026-12-05
+MKT-014,rai_iz_hotel_rooms,320,rooms,2024,mer-2024,confirmed,"Номерной фонд: 150 номеров 3* (ГГЭ) + 170 номеров 4* (FTT-2025)",2026-12-05
+MKT-015,rai_iz_road_km,19.5,km,2024,gge-road,confirmed,"Протяженность строящейся автодороги Харп–ГЛК–Снежинка",2026-12-05

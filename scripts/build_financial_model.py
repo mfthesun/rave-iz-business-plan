@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from models.financial_model import build_annual_model, evaluate
+from models.tax_pnl import build_full_resort_pnl, build_hall_azrf_comparison, build_pilot_pnl
 from defense_model import add_analysis, link_full_resort
 
 OUT = ROOT / "outputs"
@@ -50,7 +51,7 @@ def load_inputs() -> dict:
     }
 
 
-def excel_export(inputs: dict, base: pd.DataFrame, metrics: pd.DataFrame) -> None:
+def excel_export(inputs: dict, base: pd.DataFrame, metrics: pd.DataFrame, tax_outputs: dict | None = None) -> None:
     path = OUT / "financial_model.xlsx"
     with pd.ExcelWriter(path, engine="openpyxl") as writer:
         writer.book.properties.created = datetime(2026, 12, 1)
@@ -73,6 +74,31 @@ def excel_export(inputs: dict, base: pd.DataFrame, metrics: pd.DataFrame) -> Non
             sheet.cell(row, columns["fcfe"]).value = f"={ref('fcff')}+{ref('debt_draw')}+{ref('public_grant')}-{ref('debt_service')}"
         add_analysis(writer, inputs)
         link_full_resort(writer.book)
+        if tax_outputs is not None:
+            ofr_sheet = writer.book.create_sheet("ОФР_и_АЗРФ")
+            ofr_sheet.append(["Сравнение налоговых режимов полного курорта (2026–2052)"])
+            comp_df = tax_outputs["comparison"]
+            ofr_sheet.append(list(comp_df.columns))
+            for row in comp_df.itertuples(index=False):
+                ofr_sheet.append(list(row))
+            ofr_sheet.append([])
+            ofr_sheet.append(["ОФР пилота и серии выпусков"])
+            pilot_df = tax_outputs["pilot_series"]
+            ofr_sheet.append(list(pilot_df.columns))
+            for row in pilot_df.itertuples(index=False):
+                ofr_sheet.append(list(row))
+            ofr_sheet.append([])
+            ofr_sheet.append(["Собственный концертный зал: ОСНО vs АЗРФ"])
+            hall_df = tax_outputs["hall"]
+            ofr_sheet.append(list(hall_df.columns))
+            for row in hall_df.itertuples(index=False):
+                ofr_sheet.append(list(row))
+            ofr_sheet.append([])
+            ofr_sheet.append(["Годовой ОФР полного курорта (режимы ОСНО, АЗРФ, АЗРФ без дороги)"])
+            pnl_df = tax_outputs["pnl_full"]
+            ofr_sheet.append(list(pnl_df.columns))
+            for row in pnl_df.itertuples(index=False):
+                ofr_sheet.append(list(row))
         for sheet in writer.book.worksheets:
             sheet.freeze_panes = "A2"
             sheet.auto_filter.ref = sheet.dimensions
@@ -137,7 +163,52 @@ def main() -> None:
     }
     clean = {key: (None if isinstance(value, float) and not np.isfinite(value) else value) for key, value in summary.items()}
     (OUT / "key_metrics.json").write_text(json.dumps(clean, ensure_ascii=False, indent=2), encoding="utf-8")
-    excel_export(inputs, base, metrics)
+
+    # Расширение модели: ОФР (P&L) и сравнение режимов ОСНО / АЗРФ / УСН пилота
+    (OUT / "defense").mkdir(exist_ok=True)
+    azrf_params = pd.read_csv(ROOT / "data" / "assumptions" / "azrf_tax.csv").set_index("parameter")["value"]
+    first_stage_df = pd.read_csv(ROOT / "data" / "assumptions" / "first_stage.csv")
+    v_pilot = {int(r.assumption_id[1:]): float(r.value) for r in first_stage_df.itertuples()}
+    opex_breakdown = pd.read_csv(OUT / "opex_base.csv")
+    capex_resort = float(inputs["general"]["resort_capex"])
+    discount_rate = float(inputs["general"]["discount_rate"])
+
+    pnl_frames = []
+    comp_rows = []
+    for regime in ("osno", "azrf", "azrf_no_road"):
+        pnl_df, comp = build_full_resort_pnl(base, opex_breakdown, azrf_params, capex_resort, discount_rate, regime=regime)
+        pnl_frames.append(pnl_df)
+        comp_rows.append(comp)
+    pnl_full = pd.concat(pnl_frames, ignore_index=True)
+    comparison_df = pd.DataFrame(comp_rows)
+
+    pilot_series_rows = [
+        build_pilot_pnl(v_pilot, azrf_params, events_count=1, tax_regime="usn_15"),
+        build_pilot_pnl(v_pilot, azrf_params, events_count=1, tax_regime="usn_6"),
+        build_pilot_pnl(v_pilot, azrf_params, events_count=1, tax_regime="osno"),
+        build_pilot_pnl(v_pilot, azrf_params, events_count=4, tax_regime="usn_15"),
+    ]
+    pilot_series_df = pd.DataFrame(pilot_series_rows)
+    hall_df = build_hall_azrf_comparison(
+        v_pilot,
+        inputs["scenarios"].loc["base"],
+        inputs["tax"],
+        azrf_params,
+        discount_rate,
+    )
+
+    pnl_full.to_csv(OUT / "defense" / "pnl_full_resort.csv", index=False)
+    comparison_df.to_csv(OUT / "defense" / "tax_regime_comparison.csv", index=False)
+    pilot_series_df.to_csv(OUT / "defense" / "pnl_pilot_and_series.csv", index=False)
+    hall_df.to_csv(OUT / "defense" / "pnl_concert_hall.csv", index=False)
+
+    tax_outputs = {
+        "pnl_full": pnl_full,
+        "comparison": comparison_df,
+        "pilot_series": pilot_series_df,
+        "hall": hall_df,
+    }
+    excel_export(inputs, base, metrics, tax_outputs=tax_outputs)
     assumption_files = sorted(
         path
         for path in (ROOT / "data" / "assumptions").glob("*.csv")

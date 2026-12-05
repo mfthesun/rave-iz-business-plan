@@ -10,3 +10,4 @@ results/
 *.backup-*
 ~$*.xlsx
 .work/
+outputs/defense/gslides_*.json
